@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WORKFLOW.md — Classical Arabic Poems → Suno Fusion Songs</title>
+  <title>WORKFLOW.md — Classical Arabic Poems → Fusion Songs</title>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -613,12 +613,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <div id="main">
   <article>
     <header id="doc-header">
-      <h1 id="doc-title">WORKFLOW.md — Classical Arabic Poems → Suno Fusion Songs</h1>
+      <h1 id="doc-title">WORKFLOW.md — Classical Arabic Poems → Fusion Songs</h1>
       <div id="doc-meta"></div>
     </header>
 
-    <h1 id="workflowmd-classical-arabic-poems-suno-fusion-songs">WORKFLOW.md — Classical Arabic Poems → Suno Fusion Songs</h1>
-<p>This is an execution playbook, not a discussion document. Follow it as a sequence of steps for turning any classical Arabic poem into a coherent Suno production (single section or multi-section). Every rule below is the current standing rule — apply it directly.</p>
+    <h1 id="workflowmd-classical-arabic-poems-fusion-songs">WORKFLOW.md — Classical Arabic Poems → Fusion Songs</h1>
+<p>This is an execution playbook, not a discussion document. Follow it as a sequence of steps for turning any classical Arabic poem into a coherent production (single section or multi-section) in the generation tool (<code>arabmaqamrock</code>). Every rule below is the current standing rule — apply it directly.</p>
+<blockquote>
+<p><strong>Historical note:</strong> this methodology was first developed on another generation platform, before the migration to <code>arabmaqamrock</code>. Rules inferred from that period keep their status labels in the Workarounds section.</p>
+</blockquote>
 <hr>
 <blockquote>
 <p><strong>Precedence rule:</strong> this file documents the standing methodology. If the user&rsquo;s live instructions in the current session conflict with a rule here:<br>
@@ -638,7 +641,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
      When storing the (sadr, ajuz) pair, <strong>attach the whole word to one hemistich — never split it across the pair</strong>:<br>
 <code>لَعَمْرِي لَقَدْ أَبْكَيْتِنِي يَا حَمَامَةَ الْـعقيق
      وَأَبْكَيْتِ الْعُيُونَ الْبَوَاكِيَا</code></li>
-<li><strong>Fixed creative target — do not re-derive per project:</strong> Western symphonic rock/orchestral instrumentation carrying a deep, melismatic, classically-articulated Fus&rsquo;ha vocal. The Arabic identity comes from the voice, not the instrumentation. Specific instrument choices live in the generator script and can change; this pairing does not.</li>
+<li><strong>Fixed creative target — do not re-derive per project:</strong> Western symphonic rock/orchestral instrumentation carrying a deep, melismatic, classically-articulated Fus&rsquo;ha vocal. The Arabic identity comes from the voice, not the instrumentation. Specific instrument choices live in the base prompt (<code>docs/base-prompt.md</code> in the <code>arabmaqamrock</code> repo) and can change; this pairing does not.</li>
 </ol>
 <hr>
 <h2 id="output-schema-section-json">Output Schema — Section JSON</h2>
@@ -679,7 +682,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 - Optional fix, not a standing rule: split verses into smaller <code>[Verse]</code> blocks (2–3 bayt each instead of one long block) to slow the delivery pace.<br>
 - Optional fix, not a standing rule, use only if the above two aren&rsquo;t enough: an <code>[Instrumental Interlude]</code> or <code>[Instrumental Break]</code> (Phase 5, tag vocabulary). This is an available option that worked once (see the Ibn Zaydun note in Phase 3) — it is not required by default, and the Chorus repeat remains the preferred/default breathing tool.</p>
 <p>Do not carry over a specific target duration (e.g. &ldquo;aim for X minutes&rdquo;) from one project to another — log the actual result per project instead (see Phase 3 worked examples).</p>
-<p><strong>Time-Density &amp; Mix Balance rule:</strong> the gaps between hemistichs are also the practical trigger point for Suno&rsquo;s vocal-forward mix balancing (the model pulling instrumentation down behind dense vocal passages). Compressing dense verses into a short runtime (under ~4 min) removes that breathing space between lines, which can leave instrumentation sitting at the same level as the vocal instead of ducking under it. Treat this as an additional reason — alongside pacing feel — to favor the ~4:15–4:30 min range for dense sections.</p>
+<p><strong>Mix balance:</strong> the base prompt already asks for a <code>vocal-forward mix</code> (<code>docs/base-prompt.md</code>). Dense verses squeezed into a short runtime leave little breathing space between lines, which can leave instrumentation sitting at the same level as the vocal — one more reason to use the pacing tools above. No fixed duration target is set.</p>
 <hr>
 <h2 id="phase-2-assign-a-maqam-per-section">Phase 2 — Assign a Maqam per Section</h2>
 <ol>
@@ -729,7 +732,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </table>
 <ol start="2">
 <li>One maqam per section — no mid-section maqam changes. If a section genuinely needs two moods, split it (back to Phase 1).<br>
-   - <strong>Semantic Choking warning (Kurd + battle/destruction scenes):</strong> when Kurd is assigned to battle, destruction, or fire imagery, balance the section&rsquo;s mood tags toward solemn/regal/epic (<code>Solemn majesty</code>, <code>Stately tragic power</code>) rather than purely violent/dark language — this reduces the risk of the model drifting toward a Black/Doom Metal character that conflicts with the style&rsquo;s <code>exclude_styles</code> list.</li>
+   - <strong>Semantic Choking warning (Kurd + battle/destruction scenes):</strong> when Kurd is assigned to battle, destruction, or fire imagery, balance the section&rsquo;s mood tags toward solemn/regal/epic (<code>Solemn majesty</code>, <code>Stately tragic power</code>) rather than purely violent/dark language — this reduces the risk of the model drifting toward a Black/Doom Metal character that conflicts with the project&rsquo;s symphonic-rock style.</li>
 <li>Build a deliberate arc across the whole poem: reuse a maqam for sections that share emotional DNA (e.g. opening lament and closing appeal). Reserve any maqam with a very distinct color (typically Hijaz) for the one moment that&rsquo;s genuinely unique.</li>
 <li>If a section mixes two moods, assign the maqam by numeric majority of verses (e.g. 4 verses of parting + 9 of pride in comrades → Ajam).</li>
 </ol>
@@ -739,7 +742,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <p>Compile a <code>baseline.md</code> file containing:</p>
 <ol>
 <li><strong>Final section table</strong> (from Phase 1 + Phase 2): section number, verse range, verse count, title, assigned maqam — or, for a short single-section poem (Phase 1 special case), one line describing the sole section and its maqam.</li>
-<li><strong>Phonetic/orthographic fix list</strong>: every word converted for a Workarounds-section fix in this project, with its verse location — see &ldquo;Workarounds / Known Suno Glitches&rdquo; below for the full rules. This list mixes different kinds of entries and should not treat them the same way:<br>
+<li><strong>Phonetic/orthographic fix list</strong>: every word converted for a Workarounds-section fix in this project, with its verse location — see &ldquo;Workarounds / Known Model Glitches&rdquo; below for the full rules. This list mixes different kinds of entries and should not treat them the same way:<br>
    - <strong>Doubled-lam-after-al Uthmani rewrite:</strong> now a standing rule, applied automatically to every matching word without exception — <strong>except the divine name, which keeps the plain alif (see the exception under &ldquo;Uthmani orthography fixes&rdquo;)</strong>. Still logged here, but purely for documentation/traceability — the log is a record of what was converted, not a case-by-case decision point.<br>
    - <strong>Hidden-mad Uthmani rewrite (e.g. هذا، ذلك، أولئك، لكن):</strong> same status as the doubled-lam rule — a standing rule, applied automatically to every matching word (elided mad not written as a full alif) without exception. Every occurrence in the poem is first collected here for documentation, then written in Uthmani orthography in the lyrics box (Phase 5) by default — no per-occurrence judgment call, no listening confirmation required first. Only if a specific occurrence is later confirmed to glitch on generated audio does it get a local Phase 6.5 fix (spelled as pronounced, e.g. <code>لاكن</code>) — this doesn&rsquo;t roll back the standing rule for the rest of the poem.<br>
    - <strong>Everything else (waw al-fariqa drop, etc.):</strong> remains a per-occurrence judgment call, applied only after individual review — not a blanket rule applied silently.</li>
@@ -760,30 +763,28 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <li>Do the padding pass only after the section&rsquo;s base pacing/vocal take is confirmed.</li>
 </ol>
 <p><strong>Worked example — Fath Amouriyya (Abu Tammam), 7 sections:</strong> S2 (Nahawand, 12 verses) and S3 (Kurd, 13 verses) served as baseline with no internal repeat (14–15 units from buffering alone). Each shorter section repeated its own thematic-peak couplet as Chorus: S1 (Ajam, 10v) → 14; S4 (Nahawand, 10v) → 14; S5 (Hijaz, 9v) → 13; S6 (Kurd, 8v) → 12; S7 (Ajam, 9v) → 13. All seven sections landed in a near-uniform 12–15 unit band despite original verse counts ranging 8–13.</p>
-<p><strong>Worked example — Ibn Zaydun, single-section poem (15 verses, &ldquo;إني ذكرتك بالزهراء مشتاقا&rdquo;):</strong> landed at 17 sung units from buffer-in/out alone — inside the 12–14+ range on paper — but the generated take still felt rushed. Fix applied for this project only: one Chorus repeat (the section&rsquo;s peak couplet) + one <code>[Instrumental Break]</code> after it. Result: ~4:50–5:10 min, felt natural. <strong>This duration is not a general target</strong> — log the actual result per project; don&rsquo;t assume it carries over.</p>
+<p><strong>Worked example — Ibn Zaydun, single-section poem (15 verses, &ldquo;إني ذكرتك بالزهراء مشتاقا&rdquo;):</strong> landed at 17 sung units from buffer-in/out alone — inside the 12–14+ range on paper — but the generated take still felt rushed. Fix applied for this project only: one Chorus repeat (the section&rsquo;s peak couplet) + one <code>[Instrumental Break]</code> after it. Result: felt natural. <strong>Log the actual result (including duration) per project; don&rsquo;t assume it carries over.</strong></p>
 <hr>
-<h2 id="phase-4-lock-the-voice-and-settings">Phase 4 — Lock the Voice and Settings</h2>
+<h2 id="phase-4-lock-the-generation-preset">Phase 4 — Lock the Generation Preset</h2>
 <ol>
-<li>From the best early draft (a fast/cheap model tier is fine), create a <strong>Voice</strong> (locks singer identity) rather than only a Style Persona.</li>
-<li>Lock Style Influence and Weirdness once, and never change them for the rest of the project. Only maqam and lyrics content vary between sections.<br>
-   - Log the actual values used <strong>per project</strong> — do not assume a prior project&rsquo;s values (e.g. Nabigha&rsquo;s Weirdness 20% / Style Influence 70%) carried over unless confirmed for the current project.<br>
-   - Weirdness = how far Suno explores away from the expected result. Style Influence = how literally Suno treats the style/exclude prompt.</li>
-<li>When chasing higher fidelity on top of an early draft, prefer direct generation guided by the locked Voice over a Cover/re-render pass — Cover tends to reinterpret and speed up performances.</li>
+<li>Generation settings follow <code>docs/generation-defaults.md</code> in the <code>arabmaqamrock</code> repo (adapter pair, <code>lora_ar_scale</code>, <code>guidance_scale</code>, <code>cot</code>, <code>quantile</code>, etc.). The singer&rsquo;s identity comes from the LoRA itself — there is no separate Voice/Persona to create.</li>
+<li>Set the preset once and don&rsquo;t change it for the rest of the project. Only maqam and lyrics content vary between sections. Test or sweep manifests may override a value, but must state what changed and why.<br>
+   - Log the actual values used <strong>per project</strong> (the manifest records them) — do not assume a prior project&rsquo;s values carried over unless confirmed for the current project.</li>
 <li>Generate a 30–60s test clip per section before a full render. Check: vocal pacing/stretch, pronunciation of phonetic spellings, whether the target maqam came through.</li>
 </ol>
 <hr>
 <h2 id="phase-5-lyrics-box-engineering">Phase 5 — Lyrics Box Engineering</h2>
-<p>Applies per section, inside the lyrics box only (style/genre/production prompt is separate and set once, not per section).</p>
+<p>Applies per section, inside the lyrics box only (the style prompt is separate — see <code>docs/base-prompt.md</code> — and set once, not per section).</p>
 <ol>
 <li>First line: <code>///***///</code>.</li>
 <li>Anchor Intro tag, immediately followed by the section&rsquo;s first line, no hum/pre-echo:<br>
 <code>[Intro | single clean instrument | close-mic'd, plate reverb, short decay]</code><br>
    - Use the same instrument in this tag across every section — it&rsquo;s a consistent sonic signature.<br>
-   - Name the specific technique, not a generic adjective (<code>plate reverb, short decay</code> / <code>close-mic'd</code>, not &ldquo;reverb&rdquo; or &ldquo;commanding&rdquo;) — generic words pull toward Suno&rsquo;s most common/mainstream association.<br>
+   - Name the specific technique, not a generic adjective (<code>plate reverb, short decay</code> / <code>close-mic'd</code>, not &ldquo;reverb&rdquo; or &ldquo;commanding&rdquo;) — generic words pull toward the model&rsquo;s most common/mainstream association.<br>
    - No vocal-quality word in the Intro tag — Intro is instrument + space only.</li>
 <li>Tag schema: every <code>[Verse]</code>/<code>[Chorus]</code>/<code>[Bridge]</code>/<code>[Intro]</code> header follows <code>[Section | vocal quality | instrumentation]</code> — short phrase, 2–5 words per slot, one clause. Never stack a cause/exception/result into one tag.</li>
-<li><strong>Vocal-quality descriptor: set once, as an anchor, never repeated or intensified in the same section.</strong> State it at <code>[Verse 1]</code>/first <code>[Chorus]</code>; leave later headers in the same section bare. A reinforcing restatement (<code>vocals *still* forward</code>) is read by Suno as a new, additional push in that direction, not continuity — this compounds into an over-driven vocal by the section&rsquo;s later verses. A genuine mood shift later in the section gets a new plain descriptor (<code>vocals softening</code>) — never a continuity word (&ldquo;still&rdquo;, &ldquo;remains&rdquo;, &ldquo;keeps&rdquo;).</li>
-<li><strong>Instrument tags: dramatic beats only, 2–3 per section.</strong> Not after every hemistich. Pull only from the instrument palette already in the style prompt; never introduce an instrument in the lyrics box that isn&rsquo;t in the style prompt or is on the Exclude list.<br>
+<li><strong>Vocal-quality descriptor: set once, as an anchor, never repeated or intensified in the same section.</strong> State it at <code>[Verse 1]</code>/first <code>[Chorus]</code>; leave later headers in the same section bare. A reinforcing restatement (<code>vocals *still* forward</code>) is read by the model as a new, additional push in that direction, not continuity — this compounds into an over-driven vocal by the section&rsquo;s later verses. A genuine mood shift later in the section gets a new plain descriptor (<code>vocals softening</code>) — never a continuity word (&ldquo;still&rdquo;, &ldquo;remains&rdquo;, &ldquo;keeps&rdquo;).</li>
+<li><strong>Instrument tags: dramatic beats only, 2–3 per section.</strong> Not after every hemistich. Pull only from the instrument palette already in the style prompt; never introduce an instrument in the lyrics box that isn&rsquo;t in the style prompt.<br>
    - Never use percussive-hit verbs (<code>hit</code>, <code>crash</code>, <code>slam</code>, <code>smash</code>) in an instrument tag — even without naming drums, these verbs alone can summon a drum hit. Use sustain/build verbs instead: <code>swell</code>, <code>build</code>, <code>rise</code>, <code>resolve</code>. <strong><code>surge</code> is excluded from this list</strong> — it tends to read as a sustained, continuous wall-of-sound push that can crowd out the vocal and add harshness, rather than a single controlled dynamic beat.<br>
    - <strong><code>[Verse 1]</code> instrumentation:</strong> no explicit distorted/overdriven electric guitar in <code>[Verse 1]</code>. Keep Verse 1 to muted/clean/sparse instrumentation (<code>muted rhythmic guitars</code>, <code>sparse bass</code>, <code>clean acoustic</code>) so the vocal sits clearly on top; reserve distorted guitar for <code>[Chorus]</code>, and there only as a <code>swell</code>.<br>
    - No intensity/directional adjectives in section headers (<code>intensifying</code>, <code>pulling back</code>, <code>slightly</code>, <code>commanding</code>, <code>softening</code> applied to instruments). If a section has a genuine instrumental pivot, tag it as a single plain mid-line cue (<code>[strings swell]</code>) at the actual beat — not as a header adjective.<br>
@@ -855,56 +856,52 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 دَلْوَا الْحَيَاتَيْنِ مِنْ مَاءٍ وَمِنْ عُشُبِ...
 </code></pre></div>
 
-<p><strong>Style prompt:</strong> the default style includes <code>backing vocals</code>, placed right after <code>call and response</code> and before the maqam. It is part of the project&rsquo;s fixed style (set once, like the rest of the style prompt), not something varied per section. The style text itself lives in the generator script (see Phase 0, point 3).</p>
+<p><strong>Style prompt:</strong> the default style (<code>docs/base-prompt.md</code>) includes <code>backing vocals</code>, placed right after <code>call and response</code>. It is part of the project&rsquo;s fixed style (set once, like the rest of the style prompt), not something varied per section. The style prompt is positive-only — there is no exclude list.</p>
 <hr>
 <h2 id="phase-6-generate-section-by-section">Phase 6 — Generate, Section by Section</h2>
 <ol>
-<li>Same locked Voice + locked sliders every time (Phase 4). Only maqam and lyrics content change.</li>
+<li>Same generation preset every time (Phase 4). Only maqam and lyrics content change.</li>
 <li>Test clip first, full section second.</li>
 <li>Target a solid take (7/10+) before moving on — don&rsquo;t chase a perfect take on the first pass.</li>
 <li>Log every kept take: section name, take number, maqam used, settings.</li>
-<li>If a passage rushes, drifts, or mispronounces a word, go to Phase 6.5 before regenerating or Cover-ing the whole section.</li>
+<li>If a passage rushes, drifts, or mispronounces a word, go to Phase 6.5 before regenerating the whole section.</li>
 </ol>
 <hr>
 <h2 id="phase-65-post-generation-lyric-error-fixes">Phase 6.5 — Post-Generation Lyric-Error Fixes</h2>
-<p>Fix only the broken word/line, keeping voice/groove/arrangement as close as possible to the approved take. Try in this order, most surgical first:</p>
-<p><strong>Exception — vocal masked by instrumentation, or high-frequency sizzle/aliasing in the background:</strong> don&rsquo;t use Cover or Remaster for this specific defect — both tend to reinforce the same colliding frequencies rather than fix them. Instead, edit the section&rsquo;s tags directly (swap loud/distorted instrument cues for <code>muted</code>/<code>swell</code> variants, reduce dense-verse compression per the Phase 1 Time-Density rule) and go straight to a direct regeneration.</p>
-<ol>
-<li><strong>Sample (Beta)</strong>, if available — resamples just the problem phrase.</li>
-<li><strong>Replace Section (built-in editor)</strong> — select the whole affected line/hemistich (minimum span ~10s; single words aren&rsquo;t selectable), not just the broken word. Keep every tag identical to the original generation and reuse the same Voice/Persona.</li>
-<li><strong>Cover mode + high Audio Influence</strong> — load the approved take as Cover source, type corrected lyrics, push Audio Influence to ~90–100 while keeping Weirdness low.</li>
-<li><strong>Persona-locked regeneration</strong> — if Cover drifts the voice, create a Persona from the approved take first, then regenerate with corrected lyrics using that Persona explicitly.</li>
-<li><strong>Remaster</strong> — for unclear/muddy audio only, not for wrong words.</li>
-<li><strong>Human re-recording</strong> (paid third-party, last resort) — for a finished project&rsquo;s last mile only.</li>
-</ol>
-<p><em>Unconfirmed on this project — verify with a controlled test on one known error (options 1–2 first) before treating any of the above as a settled step.</em></p>
+<p>Principle: <strong>repair the take, don&rsquo;t re-roll the song.</strong> Replace only the smallest unit that contains the defect, keeping voice/groove/arrangement identical to the approved take. The full procedure lives in the <code>arabmaqamrock</code> repo:</p>
+<ul>
+<li><code>docs/guides/fixing_ai_music_mispronunciations.md</code> — the field guide (export tokens at generation, token check, unit selection, consonant-onset comps, verification).</li>
+<li><code>docs/guides/repair_session_runbook.md</code> — the operational runbook (intake, defect card, batch, comp, verify, listen, package).</li>
+</ul>
+<p>Reference case: a single mispronounced word (<code>مِلَّتِي</code>) fixed by replacing a ~1.5 s window of a full take, with everything outside the window byte-identical.</p>
+<p><strong>Exception — vocal masked by instrumentation, or high-frequency sizzle/aliasing in the background:</strong> this is not a word-level defect, so a local repair won&rsquo;t fix it. Edit the section&rsquo;s tags directly (swap loud/distorted instrument cues for <code>muted</code>/<code>swell</code> variants, ease dense-verse compression per the Phase 1 mix-balance note) and regenerate.</p>
 <hr>
 <h2 id="phase-7-assembly-audacity">Phase 7 — Assembly (Audacity)</h2>
 <ol>
 <li>Export every section&rsquo;s audio.</li>
 <li>Import in verse order.</li>
 <li>Trim into the buffer-verse repeats at each boundary and crossfade there.</li>
-<li>Full front-to-back listen. If one section&rsquo;s vocal identity/pacing drifts from its neighbors, regenerate just that section (same locked Voice/settings).</li>
+<li>Full front-to-back listen. If one section&rsquo;s vocal identity/pacing drifts from its neighbors, regenerate just that section (same generation preset).</li>
 <li>Export the final track.</li>
 </ol>
 <hr>
-<h2 id="workarounds-known-suno-glitches">Workarounds / Known Suno Glitches</h2>
+<h2 id="workarounds-known-model-glitches">Workarounds / Known Model Glitches</h2>
 <p>Stopgaps, not permanent orthography rules — revisit periodically as the model improves. Each entry: the rule to apply, why, and its confidence status.</p>
-<h3 id="split-word-verses-tadwir-not-a-suno-glitch-a-source-text-fix">Split-word verses (tadwir) — not a Suno glitch, a source-text fix</h3>
+<h3 id="split-word-verses-tadwir-not-a-model-glitch-a-source-text-fix">Split-word verses (tadwir) — not a model glitch, a source-text fix</h3>
 <p><strong>Rule:</strong> see Phase 0, point 2. A verse whose source text splits one word across the sadr/ajuz boundary must have that word attached whole to one hemistich when stored as the (sadr, ajuz) pair — never split.<br>
-<strong>Why this belongs here as a pointer, not a new glitch entry:</strong> unlike the rest of this section, this isn&rsquo;t a Suno-generation artifact — it&rsquo;s a data-integrity fix applied once at text ingestion (Phase 0), before any lyrics-box engineering or generation happens. Listed here only so it isn&rsquo;t confused with the wasl/waqf entry below, which <em>is</em> a generation-time issue.<br>
+<strong>Why this belongs here as a pointer, not a new glitch entry:</strong> unlike the rest of this section, this isn&rsquo;t a generation artifact — it&rsquo;s a data-integrity fix applied once at text ingestion (Phase 0), before any lyrics-box engineering or generation happens. Listed here only so it isn&rsquo;t confused with the wasl/waqf entry below, which <em>is</em> a generation-time issue.<br>
 <strong>Status:</strong> standing rule, not confidence-graded (it&rsquo;s a formatting correctness fix, not an inferred pattern).</p>
 <h3 id="gravitational-well-drift-toward-generic-western-pop-rock">Gravitational Well — drift toward generic Western pop-rock</h3>
 <p><strong>Rule:</strong> name the section&rsquo;s maqam directly inside its single main pivot instrument tag, e.g. <code>[guitars &amp; strings swell — Nahawand]</code>. Reserve this for the one or two genuinely load-bearing tags per section; never inside the Intro tag.<br>
-<strong>Why:</strong> pairing a named maqam with a Western instrument inside one tag is an unusual/rare combination in Suno&rsquo;s training data, which keeps the model in maqam-flavored territory instead of drifting to a generic Western default — this effect gets worse, not better, if drum cues are removed without something else taking their place (an unusual drum+maqam pairing was itself doing this job before).<br>
+<strong>Why:</strong> pairing a named maqam with a Western instrument inside one tag is an unusual/rare combination in the model&rsquo;s training data, which keeps the model in maqam-flavored territory instead of drifting to a generic Western default — this effect gets worse, not better, if drum cues are removed without something else taking their place (an unusual drum+maqam pairing was itself doing this job before).<br>
 <strong>Status: confirmed</strong> by listening test (with/without the fix, same section).</p>
 <h3 id="percussive-hit-verbs-in-instrument-tags-summon-drums">Percussive-hit verbs in instrument tags summon drums</h3>
 <p><strong>Rule:</strong> never use <code>hit</code>, <code>crash</code>, <code>slam</code>, <code>smash</code> in an instrument tag, even naming only non-percussion instruments. Use <code>swell</code>, <code>build</code>, <code>rise</code>, <code>resolve</code> instead — <code>surge</code> is excluded (see Phase 5) because it tends to read as a sustained, continuous wall-of-sound push that can crowd the vocal, rather than a single controlled beat.<br>
 <strong>Why:</strong> these verbs carry a strong drum-kit association in the training data independent of which instruments are named.<br>
 <strong>Status: partially confirmed</strong> — inferred from the gravity-well pattern, applied preventively; not yet isolated in its own A/B test.</p>
 <h3 id="repeatedescalating-vocal-quality-tags-read-as-new-commands">Repeated/escalating vocal-quality tags read as new commands</h3>
-<p><strong>Rule:</strong> set each section&rsquo;s vocal-quality descriptor once, at its first appearance, and don&rsquo;t repeat it — even in a softer form (&ldquo;still&rdquo;, &ldquo;remains&rdquo;, &ldquo;keeps&rdquo;). A genuine mood shift gets a new, distinct descriptor instead. Never ask Suno to &ldquo;lower&rdquo; or &ldquo;reduce&rdquo; vocal level — that&rsquo;s itself a new instruction with unpredictable results. This also applies to intensity/directional words in instrument headers (<code>intensifying</code>, <code>pulling back</code>, <code>commanding</code>) — strip these from headers; if a real pivot needs marking, use one plain mid-line instrument cue instead.<br>
-<strong>Why:</strong> Suno reads a reinforcing restatement as an additional push in that direction, not &ldquo;hold the current level&rdquo; — this compounds into an over-driven vocal or over-busy arrangement by the section&rsquo;s later verses.<br>
+<p><strong>Rule:</strong> set each section&rsquo;s vocal-quality descriptor once, at its first appearance, and don&rsquo;t repeat it — even in a softer form (&ldquo;still&rdquo;, &ldquo;remains&rdquo;, &ldquo;keeps&rdquo;). A genuine mood shift gets a new, distinct descriptor instead. Never ask the model to &ldquo;lower&rdquo; or &ldquo;reduce&rdquo; vocal level — that&rsquo;s itself a new instruction with unpredictable results. This also applies to intensity/directional words in instrument headers (<code>intensifying</code>, <code>pulling back</code>, <code>commanding</code>) — strip these from headers; if a real pivot needs marking, use one plain mid-line instrument cue instead.<br>
+<strong>Why:</strong> The model reads a reinforcing restatement as an additional push in that direction, not &ldquo;hold the current level&rdquo; — this compounds into an over-driven vocal or over-busy arrangement by the section&rsquo;s later verses.<br>
 <strong>Status:</strong> vocal-tag version <strong>confirmed</strong> by listening test. Header intensity-adjective version <strong>unconfirmed</strong>, applied preventively — spot-check before promoting to confirmed.</p>
 <h3 id="uthmani-orthography-fixes-for-correct-pronunciation">Uthmani orthography fixes for correct pronunciation</h3>
 <p>Two standing, unconditional sub-rules live under this heading. Both are default formatting steps — not confidence-graded, not case-by-case, not contingent on a prior listening confirmation. (Unrelated to the tanwin/wasl-waqf watch-list entry below, which remains a separate, case-by-case, listen-first item — the two are not to be conflated.)</p>
@@ -918,31 +915,18 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <p><strong>Status: both sub-rules are standing rules, applied unconditionally.</strong> Neither requires a per-occurrence spot-check or listening confirmation before applying it — both are default formatting steps applied the same way every time a matching word appears.</p>
 <h3 id="waw-al-fariqa-in-read-as-a-spoken-letter">Waw al-fariqa in &ldquo;عمرو&rdquo; read as a spoken letter</h3>
 <p><strong>Rule:</strong> drop the silent waw from the lyrics-box version of the word (keep it in the reference text) — write only <code>عَمْرٍ</code>/<code>عَمْرٌ</code> per the correct i&rsquo;rab.<br>
-<strong>Why:</strong> the waw is a purely orthographic marker with no sound of its own; Suno sometimes reads it as spoken (e.g. &ldquo;Amro&rdquo; instead of &ldquo;Amrin&rdquo;), dropping the tanwin in the process.<br>
+<strong>Why:</strong> the waw is a purely orthographic marker with no sound of its own; the model sometimes reads it as spoken (e.g. &ldquo;Amro&rdquo; instead of &ldquo;Amrin&rdquo;), dropping the tanwin in the process.<br>
 <strong>Status: unconfirmed</strong> — needs an A/B test (with/without the waw) before blanket application.</p>
 <h3 id="high-frequency-sizzle-digital-aliasing">High-Frequency Sizzle &amp; Digital Aliasing</h3>
-<p><strong>Rule:</strong> avoid combining continuous aggressive distortion cues (e.g. a <code>surging distorted guitars</code>-type tag) with dark/intense moods in high-density lyric sections. Prefer <code>swells</code> and <code>muted guitars</code> in verses, and give dense sections enough runtime/breathing room (~4:15+ min) per the Phase 1 Time-Density rule.<br>
+<p><strong>Rule:</strong> avoid combining continuous aggressive distortion cues (e.g. a <code>surging distorted guitars</code>-type tag) with dark/intense moods in high-density lyric sections. Prefer <code>swells</code> and <code>muted guitars</code> in verses, and give dense sections enough breathing room (see the Phase 1 mix-balance note).<br>
 <strong>Why:</strong> stacking heavy distortion cues into a compressed timeframe is associated with an audible high-frequency buzzing/sizzling artifact (roughly the 4kHz–8kHz band) that can mask vocal presence.<br>
 <strong>Status: unconfirmed</strong> — based on a small number of listening comparisons, not an isolated controlled A/B test. Treat as a preventive guideline and spot-check before promoting to confirmed.</p>
 <h3 id="end-of-hemistich-wasl-read-as-waqf-swallowing-the-tanwin">End-of-hemistich wasl read as waqf, swallowing the tanwin</h3>
-<p><strong>Nature of the issue: caution/spot-check only, not a formatting rule.</strong> This is intermittent and does <strong>not</strong> track a single fixed grammatical marker, so no blanket formatting fix (e.g. &ldquo;always merge sadr+ajuz onto one line,&rdquo; or &ldquo;always applies when the ajuz is a dependent na&rsquo;t/haal clause&rdquo;) should be derived from it. Do not restructure the lyrics-box layout (standard two-line, or phrase cells per Phase 5, rule 7a) because of this — most sadr/ajuz boundaries, including many ending in tanwin, generate correctly.</p>
-<p><strong>Examples — Mu&rsquo;allaqat Antara ibn Shaddad:</strong><br>
-- <em>Safe, no issue observed</em> (sadr ends in a pronoun/possessive suffix, not tanwin): <code>وَلَقَدْ حَبَسْتُ بِهَا طَوِيلًا نَاقَتِي</code> → <code>تَرْغُو إِلَى سُفْعِ الرَّوَاكِدِ جُثَّمِ</code>; similarly the <code>يَا دَارَ عَبْلَةَ</code>, <code>دَارٌ لِآنِسَةٍ</code>, <code>فَوَقَفْتُ فِيهَا نَاقَتِي</code>, and <code>وَتَحُلُّ عَبْلَةُ</code> verses — a full stop after the sadr here is grammatically fine and Suno handles it correctly.<br>
-- <em>Confirmed glitch:</em> <code>فِيهَا اثْنَتَانِ وَأَرْبَعُونَ حَلُوبَةً</code> / <code>سُودًا كَخَافِيَةِ الْغُرَابِ الْأَسْحَمِ</code> — Suno paused after <code>حَلُوبَةً</code>, dropping the tanwin, although <code>سُودًا</code> is its direct continuing description.<br>
-- <em>Also observed, same poem:</em> <code>تُمْسِي وَتُصْبِحُ فَوْقَ ظَهْرِ حَشِيَّةٍ</code> / <code>وَأَبِيتُ فَوْقَ سَرَاةِ أَدْهَمَ مُلْجَمِ</code> — glitch occurred here too, even though the ajuz opens with a fully independent new clause (new verb, new subject), not a dependent description. This is why the issue can&rsquo;t be pinned to one grammatical pattern.<br>
-- <em>Also observed:</em> <code>هَلْ تُبْلِغَنِّي دَارَهَا شَدَنِيَّةٌ</code> / <code>لُعِنَتْ بِمَحْرُومِ الشَّرَابِ مُصَرَّمِ</code>.<br>
-- Across the same poem&rsquo;s ~54 verses, this was heard only a handful of times, not on every tanwin-ending sadr — confirming it&rsquo;s occasional, not systematic.</p>
-<p><strong>Existing mitigation:</strong> the <code>...</code> melismatic marker at the end of every ajuz (Phase 5) already pushes Suno toward sustain rather than a hard stop, and appears to reduce — though not eliminate — this risk generally.</p>
-<p><strong>Additional optional tool — narrow in scope, section-opening verse only:</strong> if the sadr of <strong>the section&rsquo;s opening verse specifically</strong> (not any other watch-list verse) ends in tanwin and the user wants to proactively nudge Suno toward pronouncing it, that one verse&rsquo;s sadr and ajuz can be written on a single joined line instead of the usual two-line layout. Merging the lines doesn&rsquo;t force any particular reading onto Suno — it just removes the structural cue (the line break) that can otherwise be read as a stop instruction, leaving Suno free to decide its own pacing and breath points within the joined sentence. An alternative for the same purpose: the user manually splits that verse&rsquo;s sadr/ajuz in whatever way they judge best, instead of merging.<br>
-- <strong>Scope:</strong> limited strictly to the section-opening verse — not any other watch-listed verse mid-section. Because this verse recurs at two positions in the lyrics box (as the buffer-in in <code>[Intro]</code>, then in full in <code>[Verse 1]</code>; see Phase 5, rule 9), <strong>the merge (or manual split) is applied at both positions</strong>, not just one.<br>
-- This is not a blanket formatting rule generalized to every tanwin-ending sadr in the poem; it&rsquo;s an optional tool the user reaches for with specific contextual justification, confined to this one case (section opener) alone.<br>
-- <strong>Additional caution — meter (bahr) affects whether this tool even helps:</strong> how well this tool (merging or manual split) actually works is not guaranteed across all meters — it depends on the bahr:<br>
-  - <strong>Short meters:</strong> earlier guidance was that this tool can be applied with little hesitation. <strong>Observed on khafif (Harith project): merging sadr+ajuz backfired — the singer rushed.</strong> Prefer the phrase-cell layout (Phase 5, rule 7a) over merging; the &ldquo;manual split&rdquo; alternative is in effect what rule 7a formalizes.<br>
-  - <strong>Long meters:</strong> be careful — merging a long sadr and a long ajuz onto one line can backfire, producing an overly long line that confuses Suno more than it fixes the original issue. <strong>In this case, the better default is to leave the standard two-line layout as-is and rely on post-generation monitoring only</strong> (a surgical Phase 6.5 fix, only once the glitch is actually confirmed by ear, same as the default elsewhere) — not a proactive merge or manual split.<br>
-  - Bottom line: whether to apply this tool at all, versus just monitoring, is the user&rsquo;s call based on the specific meter and verse context — not a single mechanical rule applied indiscriminately.</p>
-<p><strong>If it recurs on a generated take:</strong> treat it as a normal Phase 6.5 fix, not a reason to change the project&rsquo;s formatting rules. Flag the specific sadr/ajuz boundary, correct just that segment, and regenerate — only once the glitch is actually heard, never pre-emptively off the watch-list alone. Log the occurrence (word + verse) alongside the project&rsquo;s other per-occurrence phonetic notes (see <code>baseline.md</code>) so a real pattern — if one ever emerges — can be reviewed later, without hardening into a blanket rule prematurely.</p>
-<p><strong>Baseline-stage handling:</strong> every tanwin-ending sadr is flagged on the <code>baseline.md</code> watch-list at the checkpoint (see &ldquo;Baseline Checkpoint&rdquo; above) purely as a notice — no formatting change by default. The user can choose to pre-adjust a flagged verse up front if context warrants it, but the standing default is: leave it alone, listen on the test clip, and only do a surgical Phase 6.5 fix if the glitch is unambiguously confirmed.</p>
-<p><strong>Status: unconfirmed, intermittent</strong> — a spot-check item during Phase 6 test-clip review (especially for sadr lines ending in tanwin), not a standing formatting rule. User observation (Oct 2026): the problem has been fading and is now fairly rare; the model&rsquo;s pronunciation of tanwin still can&rsquo;t be guaranteed, and no rule is set either way.</p>
+<p><strong>Nature of the issue: caution/spot-check only, not a formatting rule.</strong> It is intermittent and does <strong>not</strong> track a single grammatical marker, so no blanket layout fix (e.g. &ldquo;always merge sadr+ajuz&rdquo;) should be derived from it. Don&rsquo;t restructure the lyrics-box layout (standard two-line, or phrase cells per Phase 5, rule 7a) because of it — most sadr/ajuz boundaries, including many ending in tanwin, generate correctly.</p>
+<p><strong>Example — Mu&rsquo;allaqat Antara ibn Shaddad (confirmed glitch):</strong> <code>فِيهَا اثْنَتَانِ وَأَرْبَعُونَ حَلُوبَةً</code> / <code>سُودًا كَخَافِيَةِ الْغُرَابِ الْأَسْحَمِ</code> — the model paused after <code>حَلُوبَةً</code>, dropping the tanwin, although <code>سُودًا</code> is its direct continuing description. Across the poem&rsquo;s ~54 verses it was heard only a handful of times, not on every tanwin-ending sadr.</p>
+<p><strong>Existing mitigation:</strong> the <code>...</code> melismatic marker at the end of every ajuz (Phase 5) pushes the model toward sustain rather than a hard stop. Merging sadr+ajuz onto one line is <strong>not</strong> a standing tool: it backfired on khafif (the singer rushed — use phrase cells, rule 7a) and can overload long meters.</p>
+<p><strong>Baseline-stage handling:</strong> every tanwin-ending sadr is flagged on the <code>baseline.md</code> watch-list (see &ldquo;Baseline Checkpoint&rdquo;) purely as a notice — no formatting change by default. Listen on the test clip, and do a surgical Phase 6.5 fix only if the glitch is unambiguously confirmed; log the occurrence (word + verse) with the project&rsquo;s other per-occurrence notes.</p>
+<p><strong>Status: unconfirmed, intermittent, and now less of a problem.</strong> With the LoRA trained on selected data it is rarer; the remaining cases mostly come from leaked uncurated training data and are the minority. The model&rsquo;s pronunciation of tanwin still can&rsquo;t be guaranteed, and no rule is set either way.</p>
 <hr>
 <h2 id="quick-checklist-per-new-poem">Quick Checklist (per new poem)</h2>
 <ul>
@@ -953,18 +937,18 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <li>[ ] <code>baseline.md</code> compiled (section/maqam table + phonetic fix list — standing-rule conversions like the doubled-lam and hidden-mad Uthmani rewrites logged for documentation, remaining per-occurrence fixes like waw al-fariqa logged as judgment calls — + tanwin-sadr watch-list) and approved by the user — <strong>never skipped</strong>, even for short/obvious poems — before any lyrics engineering or JSON generation starts</li>
 <li>[ ] Shared 12–14 sung-unit target set per section; shortfall padded via the section&rsquo;s own strongest couplet as <code>[Chorus]</code></li>
 <li>[ ] Any section (short poem or short section of a long poem) at risk of feeling rushed: Chorus repeat used as the default breathing tool first; verse-block splitting and Instrumental Interlude/Break kept as optional fallbacks, not routine additions</li>
-<li>[ ] Voice locked from a strong early draft; sliders fixed and never touched again — actual values logged per project, not assumed from a prior project</li>
+<li>[ ] Generation preset (<code>docs/generation-defaults.md</code>) set once and never changed — actual values logged per project (the manifest), not assumed from a prior project</li>
 <li>[ ] Test clip approved per section before full render</li>
 <li>[ ] Lyrics box: <code>///***///</code> → anchor Intro (no vocal-quality word, no hum) → vocal-quality anchored once per section (never repeated/escalated) → sparse instrument tags at real pivots only, sustain/build verbs only → maqam named once, at the main pivot tag only → line layout (phrase cells if rushing shows up, rule 7a) → melismatic <code>...</code> (with rhyme-vowel extension) → buffer-in/out (same segmentation) → Outro keeps the full 3-part schema</li>
-<li>[ ] Style prompt: <code>backing vocals</code> kept in the default style, placed right after <code>call and response</code> and before the maqam</li>
+<li>[ ] Style prompt: the base prompt from <code>docs/base-prompt.md</code> (positive only, no exclude list), with <code>backing vocals</code> kept right after <code>call and response</code></li>
 <li>[ ] Divine name (لفظ الجلالة) written with plain alif in every form (<code>اللَّهُ</code>، <code>بِاللَّهِ</code>…), never <code>ٱللَّه</code> — exception to the doubled-lam Uthmani rewrite; verified by searching the final JSON</li>
 <li>[ ] <code>mood</code> field present per section in the output JSON, max 4 English tags</li>
 <li>[ ] Every tag checked against <code>[Section | vocal quality | instrumentation]</code>, kept to a short phrase</li>
 <li>[ ] No intensity/directional adjectives in section headers; no <code>hit</code>/<code>crash</code>/<code>slam</code>/<code>smash</code>, and no <code>surge</code>, in any instrument tag</li>
 <li>[ ] <code>[Verse 1]</code> instrumentation checked: no explicit distorted/overdriven guitar — muted/clean/sparse only</li>
-<li>[ ] Dense sections checked for enough breathing room / runtime (~4:15+ min) to support vocal-forward mix balancing</li>
+<li>[ ] Dense sections checked for enough breathing room to support the vocal-forward mix</li>
 <li>[ ] Take log kept for every approved section, with actual settings and duration (not assumed from another project)</li>
-<li>[ ] Post-generation lyric errors fixed via Phase 6.5&rsquo;s ordered options, not a straight regeneration</li>
+<li>[ ] Post-generation lyric errors fixed via the repair guides (Phase 6.5), not a straight regeneration</li>
 <li>[ ] Test-clip review includes a spot-check for wasl-read-as-waqf on tanwin-ending sadr lines (intermittent — not a formatting rule; fix via Phase 6.5 if it recurs)</li>
 <li>[ ] Rushed/hurried delivery on a test clip (as heard on khafif)? Try phrase cells (rule 7a) rather than merging hemistichs</li>
 <li>[ ] Full front-to-back listen for drift before final export</li>
