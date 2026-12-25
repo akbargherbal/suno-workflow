@@ -623,6 +623,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <p><strong>Historical note:</strong> this methodology was first developed on another generation platform, before the migration to <code>arabmaqamrock</code>. Rules inferred from that period keep their status labels in the Workarounds section.</p>
 </blockquote>
 <hr>
+<p><strong>Project:</strong> <a href="https://github.com/akbargherbal/arabmaqamrock"><code>arabmaqamrock</code></a>. The paths cited in this file (<code>docs/</code>, <code>manifests/</code>) are inside that repository.</p>
 <blockquote>
 <p><strong>Precedence rule:</strong> this file documents the standing methodology. If the user&rsquo;s live instructions in the current session conflict with a rule here:<br>
 1. Name the conflicting rule (its section heading + a one-line summary of what it says).<br>
@@ -772,6 +773,45 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
    - Log the actual values used <strong>per project</strong> (the manifest records them) — do not assume a prior project&rsquo;s values carried over unless confirmed for the current project.</li>
 <li>Generate a 30–60s test clip per section before a full render. Check: vocal pacing/stretch, pronunciation of phonetic spellings, whether the target maqam came through.</li>
 </ol>
+<hr>
+<h2 id="base-prompt-copy-of-docsbase-promptmd">Base Prompt (copy of <code>docs/base-prompt.md</code>)</h2>
+<p><strong>⚠️ Verify before use:</strong> this is a copy and may go stale. Check <a href="https://github.com/akbargherbal/arabmaqamrock/blob/main/docs/base-prompt.md"><code>docs/base-prompt.md</code> in the repo</a> and confirm it is still current. If they differ, the repo wins and this copy gets updated.</p>
+<div class="codehilite"><pre><span></span><code>arabmaqamrock, classical arabic, melismatic, microtonal ornaments, belting, tarab, Khaliji, emotive expressive delivery, symphonic metal, powerful operatic performance, rhythm guitar, electric oud, epic, clear enunciation, vocal-forward mix, crisp consonants, audiophile, call and response, backing vocals, rich layered vocal harmonies, massive choir, Maqam &lt;Maqam&gt;, &lt;Western scale&gt;, mood: &quot;&lt;mood&gt;&quot;
+</code></pre></div>
+
+<h3 id="maqam-dictionary">Maqam dictionary</h3>
+<table>
+<thead>
+<tr>
+<th>Maqam</th>
+<th>Write beside it</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hijaz</td>
+<td><code>Phrygian Dominant</code></td>
+<td>augmented second between the 2nd and 3rd degrees</td>
+</tr>
+<tr>
+<td>Kurd</td>
+<td><code>Phrygian Mode</code></td>
+<td>lowered 2nd gives the dark, tense colour</td>
+</tr>
+<tr>
+<td>Nahawand</td>
+<td><code>Natural Minor Scale (Aeolian)</code></td>
+<td>closest Western relative</td>
+</tr>
+<tr>
+<td>Ajam</td>
+<td><code>Major Scale (Ionian)</code></td>
+<td>closest Western relative</td>
+</tr>
+</tbody>
+</table>
+<p>These are prompt hints, not theory claims: the Arabic maqam name carries the idiom, and the Western scale is only the nearest familiar frame.</p>
 <hr>
 <h2 id="phase-5-lyrics-box-engineering">Phase 5 — Lyrics Box Engineering</h2>
 <p>Applies per section, inside the lyrics box only (the style prompt is separate — see <code>docs/base-prompt.md</code> — and set once, not per section).</p>

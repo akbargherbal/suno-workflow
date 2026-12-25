@@ -4,6 +4,8 @@
 
 > **ملاحظة تاريخية:** نشأت هذه المنهجية على منصة توليد أخرى قبل الانتقال (migration) إلى `arabmaqamrock`؛ والقواعد المستنتجة من تلك المرحلة تحتفظ بوسوم حالتها (مؤكدة/غير مؤكدة) في موضعها.
 
+**المشروع المعني:** [`arabmaqamrock`](https://github.com/akbargherbal/arabmaqamrock) — المسارات المذكورة في هذا الدليل (`docs/`، `manifests/`) تقع داخل هذا المستودع.
+
 ---
 
 ## 📌 الفرضية الأساسية
@@ -171,6 +173,25 @@
 - **الإعدادات الافتراضية:** `docs/generation-defaults.md` (الـ preset المعتمد: الـ adapter، و`lora_ar_scale`، و`guidance_scale`، و`cot`…).
 - **المدخل:** ملف manifest ضمن `manifests/` — لكل أغنية `name` و`seed` و`style` و`lyrics`؛ الـ `style` من البرومبت الأساسي، والـ `lyrics` هي الكلمات المهندسة من ملف الـ JSON (القسم 6). المثال المرجعي: `manifests/imru_al_qais_sama_laka_shawqun_a015.json`.
 - **الإصلاح بعد التوليد:** `docs/guides/` (دليل إصلاح الأخطاء النطقية و`repair_session_runbook.md`).
+
+### البرومبت الأساسي (نسخة من `docs/base-prompt.md`)
+
+**⚠️ قبل الاستخدام:** هذه نسخة منقولة وقد تتقادم. افحص [`docs/base-prompt.md` في المستودع](https://github.com/akbargherbal/arabmaqamrock/blob/main/docs/base-prompt.md) وتأكد من أنها ما زالت سارية. عند أي اختلاف يُعتمد ما في المستودع، وتُحدَّث هذه النسخة.
+
+```text
+arabmaqamrock, classical arabic, melismatic, microtonal ornaments, belting, tarab, Khaliji, emotive expressive delivery, symphonic metal, powerful operatic performance, rhythm guitar, electric oud, epic, clear enunciation, vocal-forward mix, crisp consonants, audiophile, call and response, backing vocals, rich layered vocal harmonies, massive choir, Maqam <Maqam>, <Western scale>, mood: "<mood>"
+```
+
+#### قاموس المقامات (Maqam dictionary)
+
+| Maqam | Write beside it | Notes |
+|---|---|---|
+| Hijaz | `Phrygian Dominant` | augmented second between the 2nd and 3rd degrees |
+| Kurd | `Phrygian Mode` | lowered 2nd gives the dark, tense colour |
+| Nahawand | `Natural Minor Scale (Aeolian)` | closest Western relative |
+| Ajam | `Major Scale (Ionian)` | closest Western relative |
+
+هذه تلميحات للبرومبت وليست تقريرات نظرية: اسم المقام العربي هو الذي يحمل الهوية، والمقياس الغربي أقرب إطار مألوف له.
 
 ---
 

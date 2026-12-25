@@ -6,6 +6,8 @@ This is an execution playbook, not a discussion document. Follow it as a sequenc
 
 ---
 
+**Project:** [`arabmaqamrock`](https://github.com/akbargherbal/arabmaqamrock). The paths cited in this file (`docs/`, `manifests/`) are inside that repository.
+
 > **Precedence rule:** this file documents the standing methodology. If the user's live instructions in the current session conflict with a rule here:
 > 1. Name the conflicting rule (its section heading + a one-line summary of what it says).
 > 2. Ask: update this file to match the new instruction, or apply it just for this session without editing the file?
@@ -144,6 +146,27 @@ Present `baseline.md` to the user and get explicit approval before moving on.
 2. Set the preset once and don't change it for the rest of the project. Only maqam and lyrics content vary between sections. Test or sweep manifests may override a value, but must state what changed and why.
    - Log the actual values used **per project** (the manifest records them) — do not assume a prior project's values carried over unless confirmed for the current project.
 3. Generate a 30–60s test clip per section before a full render. Check: vocal pacing/stretch, pronunciation of phonetic spellings, whether the target maqam came through.
+
+---
+
+## Base Prompt (copy of `docs/base-prompt.md`)
+
+**⚠️ Verify before use:** this is a copy and may go stale. Check [`docs/base-prompt.md` in the repo](https://github.com/akbargherbal/arabmaqamrock/blob/main/docs/base-prompt.md) and confirm it is still current. If they differ, the repo wins and this copy gets updated.
+
+```text
+arabmaqamrock, classical arabic, melismatic, microtonal ornaments, belting, tarab, Khaliji, emotive expressive delivery, symphonic metal, powerful operatic performance, rhythm guitar, electric oud, epic, clear enunciation, vocal-forward mix, crisp consonants, audiophile, call and response, backing vocals, rich layered vocal harmonies, massive choir, Maqam <Maqam>, <Western scale>, mood: "<mood>"
+```
+
+### Maqam dictionary
+
+| Maqam | Write beside it | Notes |
+|---|---|---|
+| Hijaz | `Phrygian Dominant` | augmented second between the 2nd and 3rd degrees |
+| Kurd | `Phrygian Mode` | lowered 2nd gives the dark, tense colour |
+| Nahawand | `Natural Minor Scale (Aeolian)` | closest Western relative |
+| Ajam | `Major Scale (Ionian)` | closest Western relative |
+
+These are prompt hints, not theory claims: the Arabic maqam name carries the idiom, and the Western scale is only the nearest familiar frame.
 
 ---
 
